@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="日文歌練習室">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <title>日文歌練習室</title>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">MY JAPANESE MUSIC LAB</p>
+      <h1>日文歌練習室</h1>
+      <p class="sub">自己的歌曲、自己的歌詞、自己的練習節奏。</p>
+    </header>
+
+    <section class="panel">
+      <h2>新增歌曲</h2>
+      <label>歌曲名稱<input id="songTitle" type="text" placeholder="例如：First Love"></label>
+      <label>歌手<input id="songArtist" type="text" placeholder="例如：宇多田ヒカル"></label>
+      <label class="file-label">選擇 MP3 音樂檔<input id="audioFile" type="file" accept="audio/mpeg,audio/mp3,audio/*"></label>
+      <label class="file-label">匯入 LRC 歌詞檔（可選）<input id="lrcFile" type="file" accept=".lrc,text/plain"></label>
+      <p class="hint">LRC 可先提供每句歌詞的時間。平假名、羅馬拼音及中文翻譯可在下方逐句補上。</p>
+      <button id="addSong">儲存歌曲到這台裝置</button>
+      <p id="addStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>我的歌曲</h2><button class="secondary" id="refreshSongs">重新整理</button></div>
+      <div id="songList" class="song-list"><p class="hint">目前還沒有歌曲。新增一首 MP3 開始練習。</p></div>
+    </section>
+
+    <section class="panel player-panel">
+      <div class="section-head">
+        <div><p class="eyebrow">NOW PLAYING</p><h2 id="nowTitle">尚未選擇歌曲</h2><p id="nowArtist" class="hint"></p></div>
+        <button class="secondary" id="deleteSong" disabled>刪除</button>
+      </div>
+      <audio id="audio" controls preload="metadata"></audio>
+      <div class="controls">
+        <label>速度
+          <select id="speed">
+            <option value="0.75">0.75 倍</option>
+            <option value="0.85">0.85 倍</option>
+            <option value="1" selected>1 倍</option>
+          </select>
+        </label>
+        <label class="loop"><input id="loopLine" type="checkbox"> 單句循環</label>
+      </div>
+      <div id="lyrics" class="lyrics"><p class="hint">選擇歌曲後，歌詞會顯示在這裡。</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>編輯歌詞</h2><button class="secondary" id="addLine">新增一句</button></div>
+      <p class="hint">時間格式為秒數，例如 12.5。每句可填入日文、平假名、羅馬拼音及中文意思。</p>
+      <div id="editor" class="editor"><p class="hint">請先選擇或新增歌曲。</p></div>
+      <button id="saveLyrics">儲存歌詞修改</button>
+      <p id="lyricStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <footer>資料儲存在目前瀏覽器的裝置空間。請定期保留 MP3 與歌詞備份。</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
